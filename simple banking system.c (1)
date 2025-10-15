@@ -1,0 +1,64 @@
+#include<stdio.h>
+#include<string.h>
+struct BankAccount{
+char name[50];
+int account_no;
+float balance;
+};
+int main(){
+struct BankAccount account;
+int choice;
+float amount;
+// create an account
+printf("Enter your name:");
+scanf("%[^n]",account.name);
+printf("Enter your account no:");
+scanf("%d",&account.account_no);
+printf("Enter the initial deposit:");
+scanf("%f",&account.balance);
+while(getchar()!='\n');// clear buffering
+do{
+printf("\n---- Banking system menu---\n");
+printf("1.Deposit\n2.Withdraw\n3.CheckBalance\n4.exit\n");
+printf("enter your choice:");
+scanf("%d",&choice)!
+while(getchar()!='\n');//clears buffering
+switch(choice){
+case 1:
+printf("Enter amount of deposit:");
+scanf("%f",&amount);
+while(getchar()!='\n');
+account.balance+=amount;
+printf("Deposit successfully! current balance: %.2f\n",account.balance);
+break;
+case 2:
+printf("Enter amount to withdraw:");
+scanf("%f",&amount);
+while(getchar()!='\n');
+if(amount<=account.balance){
+account.balance-=amount;
+printf("Withdraw successful!current Balance:%.2f\n",account.balance);
+}
+else{
+printf("Insufficient Balance\n");
+}
+break;
+case 3:
+printf("current balance:%.2f\n",account.balance);
+break;
+case 4:
+printf("Thank you for using our bank!\n");
+break;
+defualt:
+printf("Invalid choice,Try Again!\n");
+}
+}
+while(choice!=4);
+return 0;
+}
+
+
+
+
+
+
